@@ -3,17 +3,19 @@ import { Text } from 'src/ui/text';
 import styles from './Button.module.scss';
 import { clsx } from 'clsx';
 
+type ButtonProps = {
+	title: string;
+	htmlType?: 'button' | 'submit' | 'reset';
+	type: 'apply' | 'clear';
+	onClick?: () => void;
+};
+
 export const Button = ({
 	title,
-	onClick,
-	htmlType,
+	htmlType = 'button',
 	type,
-}: {
-	title: string;
-	onClick?: () => void;
-	htmlType?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
-	type: 'apply' | 'clear';
-}) => {
+	onClick,
+}: ButtonProps) => {
 	return (
 		<button
 			className={clsx(
